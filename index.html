@@ -4,143 +4,200 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Anthony Calvano — Data Analytics Portfolio</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css" />
-
+  <meta name="description" content="Data analytics portfolio for Anthony Calvano — SQL, Tableau, Power BI, Python, Excel/VBA, SAP and AI tools.">
+  <link rel="canonical" href="https://itsanthonyc.github.io/">
   <link rel="icon" href="assets/site/pfp.jpg">
-  <meta name="description" content="Data Analytics portfolio for Anthony Calvano — SQL, Tableau, Python, Excel VBA, SAP.">
-	<link rel="canonical" href="https://itsanthonyc.github.io/">
-<meta property="og:site_name" content="Anthony Calvano">
-<meta property="og:title" content="Anthony Calvano — Data Analytics Portfolio">
-<meta property="og:description" content="Interactive Tableau dashboards, Python/SQL pipelines, and Excel/VBA automations with clear business impact.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://itsanthonyc.github.io/">
-<meta property="og:image" content="https://itsanthonyc.github.io/assets/site/social-preview.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Anthony Calvano portfolio hero: photo, title, and CTA buttons.">
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Anthony Calvano — Data Analytics Portfolio">
-<meta name="twitter:description" content="Interactive Tableau dashboards, Python/SQL pipelines, and Excel/VBA automations with clear business impact.">
-<meta name="twitter:image" content="https://itsanthonyc.github.io/assets/site/social-preview.jpg">
+  <meta property="og:site_name" content="Anthony Calvano">
+  <meta property="og:title" content="Anthony Calvano — Data Analytics Portfolio">
+  <meta property="og:description" content="Interactive Tableau dashboards, Python/SQL pipelines, and Excel/VBA automations with clear business impact.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itsanthonyc.github.io/">
+  <meta property="og:image" content="https://itsanthonyc.github.io/assets/site/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anthony Calvano portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Anthony Calvano — Data Analytics Portfolio">
+  <meta name="twitter:description" content="Interactive Tableau dashboards, Python/SQL pipelines, and Excel/VBA automations with clear business impact.">
+  <meta name="twitter:image" content="https://itsanthonyc.github.io/assets/site/social-preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/home.css" />
 </head>
 <body>
 
-  <main class="bg">
-    <section class="card" aria-labelledby="intro-title">
-      <header class="top">
-        <img class="avatar" src="assets/site/pfp.jpg" alt="Anthony Calvano headshot">
-        <p class="eyebrow">DATA ANALYST&nbsp; | &nbsp;THINKER&nbsp; | &nbsp;VISIONARY</p>
-        <h1 id="intro-title" class="name">Anthony Calvano</h1>
-        <p class="tagline">
-          Bridging the gap between numbers and strategy by transforming data into clear, impactful decisions.
+  <header class="wrap topbar">
+    <a class="mark" href="#top">AC</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#toolkit" class="hide-sm">Toolkit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="name">
+      <div>
+        <h1 id="name">Anthony <span>Calvano</span></h1>
+        <p class="intro">
+          I’m a data analyst in Philadelphia. I turn messy operational data into dashboards and
+          automations that teams actually use, and I’m now putting AI tools to work on the same problems.
         </p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn plain" href="assets/site/resume.pdf" target="_blank" rel="noopener">Open resume (PDF)</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/site/pfp.jpg" alt="Anthony Calvano smiling in sunglasses" width="300" height="400">
+        <figcaption>Philadelphia / New Jersey</figcaption>
+      </figure>
+    </section>
 
-        <nav class="cta" aria-label="Primary actions">
-          <a class="btn grad" href="#projects">
-            <span>Projects</span>
-            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-              <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
+    <!-- Career, plotted -->
+    <section class="wrap career" aria-labelledby="career-title">
+      <h2 id="career-title">Career so far</h2>
+      <svg viewBox="0 0 1000 300" role="img" aria-labelledby="career-title career-desc">
+        <desc id="career-desc">A rising line from 2017 to today: Best Buy, Magnolia AV, PSEG, then American Student Transportation Group.</desc>
+        <g class="grid">
+          <line x1="40" y1="260" x2="970" y2="260"/>
+          <line x1="40" y1="190" x2="970" y2="190" stroke-dasharray="3 6"/>
+          <line x1="40" y1="120" x2="970" y2="120" stroke-dasharray="3 6"/>
+          <line x1="40" y1="50"  x2="970" y2="50"  stroke-dasharray="3 6"/>
+        </g>
+        <g class="axis" text-anchor="middle">
+          <text x="106" y="286">2017</text><text x="198" y="286">2018</text>
+          <text x="290" y="286">2019</text><text x="381" y="286">2020</text>
+          <text x="473" y="286">2021</text><text x="565" y="286">2022</text>
+          <text x="657" y="286">2023</text><text x="749" y="286">2024</text>
+          <text x="840" y="286">2025</text><text x="932" y="286">2026</text>
+        </g>
+        <path class="area" d="M121 230 L244 195 L588 120 L917 55 L965 48 L965 260 L121 260 Z"/>
+        <path class="line" d="M121 230 L244 195 L588 120 L917 55 L965 48"/>
 
-          <a class="btn grad" href="#resume">
-            <span>Resume</span>
-            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-              <path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2"/>
-            </svg>
-          </a>
+        <g class="pt">
+          <circle cx="121" cy="230" r="7"/>
+          <text class="role" x="105" y="150">Home theater sales supervisor</text>
+          <text class="org" x="105" y="170">Best Buy, 2017</text>
+        </g>
+        <g class="pt">
+          <circle cx="244" cy="195" r="7"/>
+          <text class="role" x="230" y="96">AV system designer</text>
+          <text class="org" x="230" y="116">Magnolia AV, 2018–2021</text>
+        </g>
+        <g class="pt">
+          <circle cx="588" cy="120" r="7"/>
+          <text class="role" x="606" y="160">Data analyst &amp; Tableau developer</text>
+          <text class="org" x="606" y="180">PSEG, 2022–2025</text>
+        </g>
+        <g class="pt now">
+          <circle cx="917" cy="55" r="8"/>
+          <text class="role" x="895" y="14" text-anchor="end">Business development analyst, AI tools</text>
+          <text class="org" x="895" y="34" text-anchor="end">American Student Transportation Group, now</text>
+        </g>
+      </svg>
 
-          <a class="btn grad" href="mailto:AnthonyCalvanoWork@gmail.com">
-            <span>Email</span>
-            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-              <path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M22 6l-10 7L2 6" fill="none" stroke="currentColor" stroke-width="2"/>
-            </svg>
-          </a>
-        </nav>
-      </header>
+      <ol class="career-list">
+        <li><b>Home theater sales supervisor</b><span>Best Buy, 2017–2018</span></li>
+        <li><b>AV system designer</b><span>Magnolia AV, 2018–2021</span></li>
+        <li><b>Data analyst &amp; Tableau developer</b><span>PSEG, 2022–2025</span></li>
+        <li><b>Business development analyst, AI tools</b><span>American Student Transportation Group, 2025–now</span></li>
+      </ol>
+    </section>
 
-      <footer class="social" aria-label="Social links">
-        <a aria-label="X (Twitter)" href="https://x.com/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.53 3H21l-7.59 8.69L22 21h-6.23l-4.86-6-5.57 6H3.01l8.1-8.77L2 3h6.38l4.41 5.62L17.53 3z"/></svg>
+    <!-- Outcomes -->
+    <section class="wrap section" aria-labelledby="results-title">
+      <div class="section-head">
+        <h2 id="results-title">Results</h2>
+        <p>A few numbers from the jobs above. Each one came from getting the right data in front of the right people.</p>
+      </div>
+      <div class="outcomes">
+        <div class="outcome">
+          <div class="num">1,500+</div>
+          <p>hours of manual work removed each year with automated data workflows.</p>
+          <small>PSEG Customer Care</small>
+        </div>
+        <div class="outcome">
+          <div class="num">$6.5M</div>
+          <p>annual revenue, up from $3M, after coaching a team of 15 with sales metrics.</p>
+          <small>Best Buy Home Theater</small>
+        </div>
+        <div class="outcome">
+          <div class="num">#2</div>
+          <p>home theater department in the country, out of every Best Buy store.</p>
+          <small>Recognized with the Achievers leadership retreat</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="wrap section work" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Work</h2>
+        <p>Projects built end to end, from raw CSVs and SQL through to the dashboard or the executive summary.</p>
+      </div>
+
+      <a class="feature" href="projects/ncr-uber-analytics/">
+        <div class="shot">
+          <img src="projects/ncr-uber-analytics/assets/ncr_overview.PNG" alt="NCR Ride Analytics dashboard showing 148,543 bookings, revenue, ratings and booking trends" width="1007" height="712" loading="lazy">
+        </div>
+        <div>
+          <h3>NCR Uber Analytics</h3>
+          <p>An interactive dashboard over 148,000 ride bookings in India’s National Capital Region: completion rates, cancellations, vehicle mix and booking trends, with filters for vehicle, payment and date.</p>
+          <ul class="tools"><li>SQL</li><li>JavaScript</li><li>Data cleaning</li></ul>
+          <span class="more">Open the dashboard</span>
+        </div>
+      </a>
+
+      <div class="pair">
+        <a href="projects/business-insights/">
+          <h3>Business Data &amp; Insights</h3>
+          <p class="finding">Revenue spikes in November and December, then drops in January. The business is highly seasonal.</p>
+          <p>An executive report covering revenue trends, product performance, customer segments, marketing channels and returns, with a recommendation for each.</p>
+          <span class="more">Read the report</span>
         </a>
-        <a aria-label="GitHub" href="https://github.com/ItsAnthonyC" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.41-1.35-1.79-1.35-1.79-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.25 1.86 1.25 1.08 1.86 2.83 1.32 3.52 1.01.11-.79.42-1.32.76-1.62-2.67-.3-5.47-1.34-5.47-5.96 0-1.31.47-2.39 1.24-3.24-.13-.31-.54-1.56.12-3.25 0 0 1.01-.32 3.3 1.24a11.46 11.46 0 0 1 6 0c2.28-1.56 3.29-1.24 3.29-1.24.67 1.69.26 2.94.13 3.25.77.85 1.23 1.93 1.23 3.24 0 4.64-2.81 5.66-5.49 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z"/></svg>
+        <a href="projects/training-showcase/">
+          <h3>Training Guide: Business Data</h3>
+          <p class="finding">One dataset, five tools: Excel, SQL, Tableau, Power BI and a slide deck.</p>
+          <p>A step-by-step guide for building and presenting the same analysis in each tool, with the starter workbook, SQL scripts and CSVs to download.</p>
+          <span class="more">Open the guide</span>
         </a>
-        <a aria-label="Email" href="mailto:AnthonyCalvanoWork@gmail.com">
-          <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 6l-10 7L2 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        </a>
-      </footer>
+      </div>
+    </section>
+
+    <!-- Toolkit -->
+    <section class="wrap section" id="toolkit" aria-labelledby="kit-title">
+      <div class="section-head">
+        <h2 id="kit-title">Toolkit</h2>
+        <p>What I reach for, roughly in order of how often.</p>
+      </div>
+      <div class="kit">
+        <div><h3>Data</h3><ul><li>SQL (Microsoft SQL Server)</li><li>Python</li><li>RStudio</li><li>Excel, Power Query, VBA</li></ul></div>
+        <div><h3>Visualization</h3><ul><li>Tableau</li><li>Power BI</li><li>Excel PivotTables &amp; charts</li></ul></div>
+        <div><h3>Systems</h3><ul><li>SAP ERP</li><li>GitHub</li><li>CAD/CAM</li></ul></div>
+        <div><h3>AI</h3><ul><li>AI tools for analysis</li><li>Workflow automation</li></ul></div>
+      </div>
     </section>
   </main>
 
-  <!-- Projects -->
-  <section id="projects" class="section projects">
-    <h2>Featured Projects</h2>
-
-    <article class="project-card">
-      <img src="projects/ncr-uber-analytics/assets/NCR_Rideshare_Preview.PNG" alt="NCR Uber Analytics preview image">
-      <div class="project-body">
-        <h3>NCR Uber Analytics</h3>
-        <p>Interactive dashboard analyzing rides, cancellations, and trends.</p>
-        <div class="project-actions">
-          <a class="btn grad" href="projects/ncr-uber-analytics/">Open project</a>
-        </div>
+  <footer class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title" class="lead" style="font:inherit;margin:0 0 20px;font-size:1.3rem;max-width:30em">
+        Hiring for analytics or AI work, or just want to talk data? Email me.
+      </h2>
+      <a class="email" href="mailto:AnthonyCalvanoWork@gmail.com">AnthonyCalvanoWork@gmail.com</a>
+      <div class="actions">
+        <a class="btn primary" href="assets/site/resume.pdf" target="_blank" rel="noopener">Open resume (PDF)</a>
+        <a class="btn plain" href="assets/site/resume.pdf" download>Download resume</a>
       </div>
-    </article>
-	   <p> </p>
-<!-- Duplicate <article> blocks here for new projects -->
-    <article class="project-card">
-      <img src="projects/training-showcase/assets/training_instructions_preview.PNG" alt="NCR Uber Analytics preview image">
-      <div class="project-body">
-        <h3>Training Guide Business Data</h3>
-        <p>Guide for showcasing analysis using Excel,SQL,Tableau, PowerBI.</p>
-        <div class="project-actions">
-          <a class="btn grad" href="projects/training-showcase/">Open project</a>
-        </div>
+      <div class="foot">
+        <span>© <span id="year">2026</span> Anthony Calvano</span>
+        <a href="https://github.com/ItsAnthonyC" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </article>
-	   <p> </p>
-    <!-- Duplicate <article> blocks here for new projects -->
-    <article class="project-card">
-      <img src="projects/business-insights/assets/business_insights_preview.PNG" alt="NCR Uber Analytics preview image">
-      <div class="project-body">
-        <h3>Business Data & Insights</h3>
-        <p>Executive-level report distilling trends into a data-driven summary.</p>
-        <div class="project-actions">
-          <a class="btn grad" href="projects/business-insights/">Open project</a>
-        </div>
-      </div>
-    </article>
-	 <p> </p>
-	
-	
-	
-  </section>
-
-  
-  <!-- Resume -->
-  <section id="resume" class="section resume">
-    <h2>Resume</h2>
-
-    <article class="project-card resume-preview">
-      <img src="assets/site/resumepreview.png" alt="Resume preview image">
-      <div class="project-body">
-        <h3>Resume (PDF)</h3>
-        <p>Quick preview of my resume. Open the full PDF or download below.</p>
-        <div class="project-actions">
-          <a class="btn grad" href="assets/site/resume.pdf" target="_blank" rel="noopener">Open PDF</a>
-          <a class="btn dark" href="assets/site/resume.pdf" download>Download</a>
-        </div>
-      </div>
-    </article>
-
-  <footer class="footer">
-    <p>© <span id="year"></span> Anthony Calvano • Philadelphia / New Jersey</p>
+    </div>
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>

@@ -51,6 +51,21 @@
     .msg.a dd{margin:0}
     .note{font-family:var(--display); font-size:.9rem; color:var(--graphite); margin:10px 0 0}
 
+    /* Try it */
+    .ask{max-width:780px; margin-top:14px}
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px}
+    .chips button{font-family:var(--display); font-size:.95rem; color:var(--ink); background:transparent; border:1px solid var(--ink); border-radius:99px; padding:8px 14px; cursor:pointer; min-height:40px}
+    .chips button:hover{background:var(--ink); color:var(--paper)}
+    #ask-form{display:flex; gap:10px}
+    #ask-form input{flex:1; min-width:0; font:inherit; font-size:16px; padding:12px 14px; border:2px solid var(--ink); border-radius:6px; background:var(--white); color:var(--ink)}
+    #ask-form .btn{background:var(--ink); color:var(--paper); cursor:pointer}
+    #ask-form .btn:hover{background:var(--cobalt); border-color:var(--cobalt)}
+    #ask-form .btn[disabled], .chips button[disabled]{opacity:.5; cursor:wait}
+    .msg.a.thinking{color:var(--graphite); font-family:var(--display)}
+    .msg.a.err{background:#FBE9E4}
+    .chat{max-height:560px; overflow-y:auto}
+    .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
     .lessons{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
     .lessons h3{font-size:1.15rem; margin:0 0 6px}
     .lessons p{margin:0}
@@ -78,7 +93,7 @@
         <p class="tagline">An AI assistant that tells anyone in the company what a data term means, where it lives in our systems, and whether a dashboard for it already exists.</p>
         <nav class="cta" aria-label="Page actions">
           <a class="btn grad" href="/">← Home</a>
-          <a class="btn grad" href="#how">How it works</a>
+          <a class="btn grad" href="#try">Try the demo</a>
         </nav>
       </header>
     </section>
@@ -148,23 +163,35 @@
     </div>
   </section>
 
-  <!-- Example -->
-  <section class="section" aria-labelledby="example">
-    <h2 id="example">What a conversation looks like</h2>
-    <div class="chat">
+  <!-- Try it -->
+  <section class="section" id="try" aria-labelledby="example">
+    <h2 id="example">Try it</h2>
+    <div class="prose"><p>This demo runs the same approach on <strong>Maple Line Student Transit</strong>, a made-up bus company with 44 glossary terms across 5 systems. Ask what a term means, where its data lives, or whether there’s a dashboard for it.</p></div>
+    <div class="chat" id="chat" aria-live="polite">
       <div class="msg q">What does “on-time performance” mean, and do we already track it?</div>
       <div class="msg a">
-        On-time performance is the share of scheduled stops where the bus arrived within the allowed window.
+        On-time performance is the share of scheduled stops where the bus arrived no more than 5 minutes after the planned time.
         <dl>
-          <dt>Front end</dt><dd>Shown to operators as “On-Time %” on the daily route screen</dd>
-          <dt>Back end</dt><dd>Calculated from scheduled vs. actual arrival times in the routing system</dd>
-          <dt>Reporting</dt><dd>Already published in the weekly Route Performance dashboard</dd>
+          <dt>Front end</dt><dd>“On-Time %” · Daily Route screen</dd>
+          <dt>Back end</dt><dd>RouteWise · stop_events.arrival_variance_min</dd>
+          <dt>Reporting</dt><dd>Route Performance dashboard</dd>
         </dl>
       </div>
-      <div class="msg q">Can we see that next to routes covered per week?</div>
-      <div class="msg a">Yes. Both metrics come from the routing system. Here’s which fields to combine, or I can outline a dashboard view that shows them side by side.</div>
     </div>
-    <p class="note">Example with made-up names and values. The real system and its data stay internal.</p>
+    <div class="ask">
+      <div class="chips" id="chips" aria-label="Example questions">
+        <button type="button">What is a yard?</button>
+        <button type="button">How do we figure out cost per route?</button>
+        <button type="button">What are deadhead miles?</button>
+        <button type="button">Is there a dashboard for driver call-outs?</button>
+      </div>
+      <form id="ask-form" autocomplete="off">
+        <label for="q" class="visually-hidden">Ask about a data term</label>
+        <input id="q" name="q" maxlength="300" placeholder="Ask about a data term…" required>
+        <button class="btn" type="submit" id="send">Ask</button>
+      </form>
+      <p class="note" id="status">Fictional company and data. Answers come from a live AI model (GPT-4o mini) and take a second or two.</p>
+    </div>
   </section>
 
   <!-- What was hard -->
@@ -181,5 +208,71 @@
     <p>© <span id="year"></span> Anthony Calvano · <a href="mailto:Anthony.Calvano.Data@gmail.com">Anthony.Calvano.Data@gmail.com</a></p>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+  {
+    // Address of the Cloudflare Worker that talks to the AI. Empty = demo not connected yet.
+    const API = "https://glossary-demo.anthonycalvanowork.workers.dev/";
+    const chat = document.getElementById('chat');
+    const form = document.getElementById('ask-form');
+    const input = document.getElementById('q');
+    const status = document.getElementById('status');
+    const controls = [...document.querySelectorAll('#chips button'), document.getElementById('send')];
+    const history = [];
+
+    const add = (cls, text) => {
+      const d = document.createElement('div');
+      d.className = 'msg ' + cls;
+      d.textContent = text;
+      chat.appendChild(d);
+      chat.scrollTop = chat.scrollHeight;
+      return d;
+    };
+    const row = (dl, k, v) => {
+      if (!v) return;
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      dl.append(dt, dd);
+    };
+    const busy = on => controls.forEach(c => c.disabled = on);
+
+    async function ask(q) {
+      q = q.trim();
+      if (!q) return;
+      add('q', q);
+      input.value = '';
+      if (!API) { add('a err', 'The live demo isn’t connected yet. Check back soon.'); return; }
+      const wait = add('a thinking', 'Searching the glossary…');
+      busy(true);
+      try {
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, history }) });
+        const data = await r.json().catch(() => ({}));
+        wait.remove();
+        if (!r.ok) { add('a err', data.error || 'Something went wrong. Try again.'); return; }
+        const a = add('a', data.answer || 'No answer came back. Try rephrasing the question.');
+        for (const t of (data.terms || []).slice(0, 2)) {
+          const dl = document.createElement('dl');
+          row(dl, 'Term', t.term);
+          row(dl, 'Front end', t.frontEnd && `“${t.frontEnd.label}” · ${t.frontEnd.screen}`);
+          row(dl, 'Back end', t.backEnd && `${t.backEnd.system} · ${t.backEnd.field}`);
+          row(dl, 'Reporting', t.reporting ? `${t.reporting.dashboard} dashboard` : 'No dashboard yet');
+          row(dl, 'Owner', t.owner);
+          a.appendChild(dl);
+        }
+        history.push({ role: 'user', content: q }, { role: 'assistant', content: data.answer || '' });
+        history.splice(0, Math.max(0, history.length - 6));
+        chat.scrollTop = chat.scrollHeight;
+      } catch {
+        wait.remove();
+        add('a err', 'Couldn’t reach the demo. Check your connection and try again.');
+      } finally {
+        busy(false);
+        input.focus();
+      }
+    }
+
+    form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+    document.getElementById('chips').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+  }
+  </script>
 </body>
 </html>

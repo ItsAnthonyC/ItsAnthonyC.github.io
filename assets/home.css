@@ -184,9 +184,10 @@ a{color:inherit}
 }
 .feature:hover .more, .pair a:hover .more{color:var(--cobalt)}
 
-.pair{display:grid; grid-template-columns:1fr 1fr; gap:0}
-.pair a{display:block; text-decoration:none; padding:40px 40px 8px 0}
-.pair a + a{padding-left:40px; padding-right:0; border-left:1px solid var(--rule)}
+.pair{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0}
+.pair a{display:block; text-decoration:none; padding:40px 28px 8px 0}
+.pair a + a{padding-left:28px; border-left:1px solid var(--rule)}
+.pair a:last-child{padding-right:0}
 .finding{
   font-family:var(--display); font-size:1.02rem;
   background:var(--paper-2); border-radius:6px; padding:14px 16px; margin:0 0 18px;
@@ -230,6 +231,9 @@ a{color:inherit}
   .hero{grid-template-columns:1fr 200px; gap:32px}
   .section-head{grid-template-columns:1fr; gap:12px}
   .feature{grid-template-columns:1fr; gap:28px}
+  .pair{grid-template-columns:1fr}
+  .pair a, .pair a + a{padding:32px 0 8px; border-left:0}
+  .pair a + a{border-top:1px solid var(--rule)}
   .kit{grid-template-columns:1fr 1fr}
 }
 @media (max-width:700px){

@@ -258,3 +258,15 @@ a{color:inherit}
   .career .pt{animation:none; opacity:1}
   .feature .shot{transition:none}
 }
+
+/* ---------- AI feature card ---------- */
+.feature + .feature{margin-top:48px}
+.feature .ai-shot{background:var(--ink); border-color:var(--ink); padding:22px; display:grid; gap:12px; font-family:var(--display); font-size:.95rem}
+.ai-shot p{margin:0}
+.ai-q{justify-self:end; max-width:85%; background:var(--paper); color:var(--ink); border-radius:10px; padding:10px 14px; font-weight:600}
+.ai-a{max-width:92%; background:#1E3354; color:var(--paper); border-radius:10px; padding:12px 14px}
+.ai-a dl{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:10px 0 0; color:#C9D2DE}
+.ai-a dt{font-weight:700; color:var(--paper)}
+.ai-a dd{margin:0}
+.ai-time{color:var(--marker); font-weight:600}
+@media (max-width:700px){ .ai-a dl{grid-template-columns:1fr} .ai-q,.ai-a{max-width:100%} }

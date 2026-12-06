@@ -5,68 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>NCR Uber Analytics — Anthony Calvano</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/project.css" />
   <link rel="icon" href="/assets/site/pfp.jpg" />
   <meta name="description" content="NCR Uber Analytics — interactive dashboard demo video and overview." />
 
-  <!-- Left align + details styling -->
-  <style>
-    .note-card, .note-card * { text-align: left !important; }
-    .note-card details { margin: 0.5rem 0 1rem; }
-    .note-card summary {
-      cursor: pointer;
-      font-weight: 600;
-      list-style: none;
-    }
-    .note-card summary::-webkit-details-marker { display: none; }
-    .note-card summary::after {
-      content: "▾";
-      margin-left: .5rem;
-      display: inline-block;
-      transition: transform .2s ease;
-    }
-    .note-card details[open] > summary::after { transform: rotate(180deg); }
-    .note-card h4 { margin-top: 1rem; }
-    .info { border: 1px solid rgba(0,0,0,.1); border-radius: 8px; padding: 12px; }
-
-    /* Styling for the 1-liner dropdowns */
-    details.step-brief { background: rgba(0,0,0,.02); border-radius: 8px; padding: 6px 10px; }
-    details.step-brief p { margin: .5rem 0 .5rem; font-size: .95rem; }
-  </style>
 </head>
 <body>
 
   <main class="bg bg-page">
     <section class="card" aria-labelledby="page-title">
       <header class="top">
-        <p class="eyebrow">PROJECT</p>
+        <p class="eyebrow"><a href="/">Anthony Calvano</a> / Projects</p>
         <h1 id="page-title" class="name" style="margin-bottom:6px;">NCR Uber Analytics</h1>
         <p class="tagline">Interactive dashboard analyzing rides, cancellations, and trends.</p>
 
         <nav class="cta" aria-label="Page actions">
           <a class="btn grad" href="/">← Home</a>
-          <a class="btn grad" href="/projects/ncr-uber-analytics/assets/ncr_ride_booking.csv" download rel="noopener">Download Training Data</a>
+          <a class="btn grad" href="/projects/ncr-uber-analytics/assets/ncr_ride_bookings.csv" download rel="noopener">Download the ride data (CSV)</a>
         </nav>
       </header>
     </section>
   </main>
 
   <section class="section">
-    <article class="project-card">
-      <div class="video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/visz0CUKLD8"
-          title="NCR Uber Analytics Demo"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="project-body">
-        <h3>Demo Video</h3>
-        <p>Quick walkthrough of the project features and outcomes.</p>
-      </div>
-    </article>
+    <h2>The dashboard</h2>
+    <div class="shots">
+      <figure><img src="/projects/ncr-uber-analytics/assets/ncr_overview.PNG" alt="Overview tab: total bookings, revenue, average driver rating, completion rate, booking trends and vehicle mix" loading="lazy"><figcaption>Overview: headline KPIs, booking trends and vehicle mix</figcaption></figure>
+      <figure><img src="/projects/ncr-uber-analytics/assets/ncr_analytics.PNG" alt="Analytics tab of the NCR ride dashboard" loading="lazy"><figcaption>Analytics</figcaption></figure>
+      <figure><img src="/projects/ncr-uber-analytics/assets/ncr_performance.PNG" alt="Performance tab of the NCR ride dashboard" loading="lazy"><figcaption>Performance</figcaption></figure>
+      <figure><img src="/projects/ncr-uber-analytics/assets/ncr_insights.PNG" alt="Insights tab of the NCR ride dashboard" loading="lazy"><figcaption>Insights</figcaption></figure>
+    </div>
   </section>
 
   <section class="section">
@@ -136,7 +105,7 @@
   </section>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Anthony Calvano</p>
+    <p>© <span id="year"></span> Anthony Calvano · <a href="mailto:Anthony.Calvano.Data@gmail.com">Anthony.Calvano.Data@gmail.com</a></p>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>

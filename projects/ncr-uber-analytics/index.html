@@ -10,6 +10,26 @@
   <link rel="icon" href="/assets/site/pfp.jpg" />
   <meta name="description" content="NCR Uber Analytics — interactive dashboard demo video and overview." />
 
+  <style>
+    .intro{max-width:40em; margin:0 0 20px}
+    .track{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; outline-offset:4px}
+    .track::-webkit-scrollbar{display:none}
+    .slide{flex:0 0 100%; min-width:0; scroll-snap-align:start; margin:0; background:var(--white); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+    .frame{display:flex; align-items:center; justify-content:center; height:clamp(240px,50vw,540px); padding:14px; background:#fff; border-bottom:1px solid var(--rule); cursor:zoom-in}
+    .frame img{max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain}
+    .slide figcaption{padding:18px 24px 22px}
+    .slide h3{font-size:1.3rem; margin:0 0 6px}
+    .slide p{margin:0; max-width:64ch}
+    .controls{display:flex; align-items:center; gap:10px; margin-top:14px}
+    .nav-btn{flex:none; width:44px; height:44px; border-radius:50%; border:2px solid var(--ink); background:transparent; color:var(--ink); font-size:1.1rem; cursor:pointer}
+    .nav-btn:hover{background:var(--ink); color:var(--paper)}
+    .tabs{flex:1; display:flex; flex-wrap:wrap; justify-content:center; gap:6px}
+    .tabs button{font-family:var(--display); font-size:.95rem; min-height:40px; padding:8px 14px; border-radius:99px; border:1px solid var(--rule); background:transparent; color:var(--graphite); cursor:pointer}
+    .tabs button:hover{border-color:var(--ink); color:var(--ink)}
+    .tabs button[aria-current="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+    @media (max-width:600px){ .tabs button{padding:6px 10px; font-size:.88rem} .slide figcaption{padding:16px} }
+    @media (prefers-reduced-motion:reduce){ .track{scroll-behavior:auto} }
+  </style>
 </head>
 <body>
 
@@ -28,13 +48,38 @@
     </section>
   </main>
 
-  <section class="section">
-    <h2>The dashboard</h2>
-    <div class="shots">
-      <figure><img src="/projects/ncr-uber-analytics/assets/ncr_overview.PNG" alt="Overview tab: total bookings, revenue, average driver rating, completion rate, booking trends and vehicle mix" loading="lazy"><figcaption>Overview: headline KPIs, booking trends and vehicle mix</figcaption></figure>
-      <figure><img src="/projects/ncr-uber-analytics/assets/ncr_analytics.PNG" alt="Analytics tab of the NCR ride dashboard" loading="lazy"><figcaption>Analytics</figcaption></figure>
-      <figure><img src="/projects/ncr-uber-analytics/assets/ncr_performance.PNG" alt="Performance tab of the NCR ride dashboard" loading="lazy"><figcaption>Performance</figcaption></figure>
-      <figure><img src="/projects/ncr-uber-analytics/assets/ncr_insights.PNG" alt="Insights tab of the NCR ride dashboard" loading="lazy"><figcaption>Insights</figcaption></figure>
+  <section class="section" aria-labelledby="dash-title">
+    <h2 id="dash-title">The dashboard</h2>
+    <p class="intro">Four views, all driven by the same filters for vehicle type, payment method and date range. Click a screenshot to open it full size.</p>
+    <div class="carousel" aria-roledescription="carousel" aria-label="Dashboard screenshots">
+      <div class="track" id="track" tabindex="0">
+        <figure class="slide" id="slide-1" aria-roledescription="slide" aria-label="1 of 4: Overview">
+          <a class="frame" href="/projects/ncr-uber-analytics/assets/ncr_overview.PNG" target="_blank" rel="noopener" title="Open full size"><img src="/projects/ncr-uber-analytics/assets/ncr_overview.PNG" alt="Overview tab of the NCR Ride Analytics dashboard"></a>
+          <figcaption><h3>Overview</h3><p>Headline numbers for the whole dataset: 148,543 bookings, ₹46.8M in revenue, a 4.2 average driver rating and a 62% completion rate. Below them, daily bookings against completed rides, and the mix of vehicle types, led by Auto and Go Mini.</p></figcaption>
+        </figure>
+        <figure class="slide" id="slide-2" aria-roledescription="slide" aria-label="2 of 4: Analytics">
+          <a class="frame" href="/projects/ncr-uber-analytics/assets/ncr_analytics.PNG" target="_blank" rel="noopener" title="Open full size"><img src="/projects/ncr-uber-analytics/assets/ncr_analytics.PNG" alt="Analytics tab of the NCR Ride Analytics dashboard" loading="lazy"></a>
+          <figcaption><h3>Analytics</h3><p>Where the revenue comes from. Daily revenue swings between about ₹100K and ₹190K, UPI is the most common recorded payment method (a large share of rides have no payment type recorded), and the top routes are ranked by bookings and revenue.</p></figcaption>
+        </figure>
+        <figure class="slide" id="slide-3" aria-roledescription="slide" aria-label="3 of 4: Performance">
+          <a class="frame" href="/projects/ncr-uber-analytics/assets/ncr_performance.PNG" target="_blank" rel="noopener" title="Open full size"><img src="/projects/ncr-uber-analytics/assets/ncr_performance.PNG" alt="Performance tab of the NCR Ride Analytics dashboard" loading="lazy"></a>
+          <figcaption><h3>Performance</h3><p>Where rides go wrong: 26,711 driver cancellations, 10,416 customer cancellations and 8,931 incomplete rides. The ride status breakdown shows 92,098 completed rides, and average ratings are 4.23 for drivers and 4.40 for customers. The cancellation reasons chart lists the reasons tracked.</p></figcaption>
+        </figure>
+        <figure class="slide" id="slide-4" aria-roledescription="slide" aria-label="4 of 4: Insights">
+          <a class="frame" href="/projects/ncr-uber-analytics/assets/ncr_insights.PNG" target="_blank" rel="noopener" title="Open full size"><img src="/projects/ncr-uber-analytics/assets/ncr_insights.PNG" alt="Insights tab of the NCR Ride Analytics dashboard" loading="lazy"></a>
+          <figcaption><h3>Insights</h3><p>Plain-English takeaways generated from the data: a 62% completion rate, a 25% cancellation rate flagged as the main area to improve, an average ride of 26 km, and a summary strip of the key totals.</p></figcaption>
+        </figure>
+      </div>
+      <div class="controls">
+        <button type="button" class="nav-btn" id="prev" aria-label="Previous screenshot">←</button>
+        <div class="tabs" id="tabs">
+          <button type="button" aria-current="true">Overview</button>
+          <button type="button">Analytics</button>
+          <button type="button">Performance</button>
+          <button type="button">Insights</button>
+        </div>
+        <button type="button" class="nav-btn" id="next" aria-label="Next screenshot">→</button>
+      </div>
     </div>
   </section>
 
@@ -108,5 +153,32 @@
     <p>© <span id="year"></span> Anthony Calvano · <a href="mailto:Anthony.Calvano.Data@gmail.com">Anthony.Calvano.Data@gmail.com</a></p>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+  {
+    const track = document.getElementById('track');
+    const slides = [...track.querySelectorAll('.slide')];
+    const tabs = [...document.querySelectorAll('#tabs button')];
+    let current = 0;
+    const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+    const show = i => {
+      current = (i + slides.length) % slides.length;
+      track.scrollTo({ left: current * step() });
+      mark();
+    };
+    const mark = () => tabs.forEach((t, i) => t.setAttribute('aria-current', i === current ? 'true' : 'false'));
+    document.getElementById('prev').addEventListener('click', () => show(current - 1));
+    document.getElementById('next').addEventListener('click', () => show(current + 1));
+    tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+    });
+    let t;
+    track.addEventListener('scroll', () => {
+      clearTimeout(t);
+      t = setTimeout(() => { current = Math.round(track.scrollLeft / step()); mark(); }, 80);
+    });
+  }
+  </script>
 </body>
 </html>

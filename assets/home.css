@@ -270,3 +270,8 @@ a{color:inherit}
 .ai-a dd{margin:0}
 .ai-time{color:var(--marker); font-weight:600}
 @media (max-width:700px){ .ai-a dl{grid-template-columns:1fr} .ai-q,.ai-a{max-width:100%} }
+.feature h3 a{text-decoration:none}
+.feature h3 a:hover{color:var(--cobalt)}
+a.ai-shot{text-decoration:none; color:inherit}
+.card-actions{display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px}
+.card-actions a.more:hover{color:var(--cobalt)}

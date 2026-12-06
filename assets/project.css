@@ -1,0 +1,157 @@
+/* Project pages: same look as the home page (home.css). */
+:root{
+  --paper:#F2F4F1;
+  --paper-2:#E7EBE6;
+  --white:#FBFCFA;
+  --ink:#10233F;
+  --graphite:#55627A;
+  --rule:#CFD6D2;
+  --cobalt:#2546E8;
+  --marker:#FF7A59;
+  --display:"Schibsted Grotesk", "Helvetica Neue", system-ui, sans-serif;
+  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --wrap:min(1000px, 100% - 48px);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--body); font-size:1.0625rem; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt); outline-offset:3px; border-radius:4px}
+h1,h2,h3,h4,summary,.btn,.badge,.kpi,th{font-family:var(--display)}
+code{font-size:.92em; background:var(--paper-2); padding:1px 5px; border-radius:4px}
+
+/* Spacer paragraphs and forced line breaks from the old layout */
+.section > p:empty, .project-grid > p:empty, .project-card > p:empty, .grid > p:empty, article > p:empty{display:none}
+.project-card p br{display:none}
+
+/* ---------- Page header ---------- */
+.bg-page{width:var(--wrap); margin:0 auto; padding:40px 0 8px}
+.bg-page .card{border-bottom:2px solid var(--ink); padding-bottom:40px}
+.eyebrow{font-family:var(--display); color:var(--graphite); font-size:1rem; margin:0 0 28px}
+.eyebrow a{text-decoration:none; font-weight:700; color:var(--ink)}
+.eyebrow a:hover{color:var(--cobalt)}
+.name{
+  font-family:var(--display); font-weight:800;
+  font-size:clamp(2.6rem,7vw,5rem); line-height:.95; letter-spacing:-.04em;
+  margin:0 0 20px !important;
+}
+.tagline{font-size:1.25rem; line-height:1.55; max-width:36em; margin:0 0 28px}
+.cta{display:flex; flex-wrap:wrap; gap:12px}
+.btn{
+  font-weight:600; font-size:1rem;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 20px; border-radius:6px; text-decoration:none;
+  border:2px solid var(--ink); background:transparent; color:var(--ink);
+  transition:background-color .15s, color .15s;
+}
+.btn:hover{background:var(--ink); color:var(--paper)}
+.cta .btn:first-child{background:var(--ink); color:var(--paper)}
+.cta .btn:first-child:hover{background:var(--cobalt); border-color:var(--cobalt)}
+
+/* ---------- Sections ---------- */
+.section{width:var(--wrap); margin:0 auto; padding:56px 0 0}
+.section > h2, .section-title{
+  font-family:var(--display); font-weight:800;
+  font-size:clamp(1.8rem,3.6vw,2.4rem); letter-spacing:-.03em; line-height:1.05;
+  margin:0 0 24px;
+}
+.section h4{font-size:1.1rem; margin:24px 0 10px}
+
+/* ---------- Cards ---------- */
+.project-grid, .grid{display:grid; gap:16px}
+.project-card{
+  background:var(--white); border:1px solid var(--rule); border-radius:10px;
+  padding:24px 26px;
+}
+.project-card h3{font-size:1.35rem; font-weight:700; letter-spacing:-.015em; line-height:1.2; margin:0 0 10px}
+.project-card p{margin:0 0 12px; max-width:62ch}
+.project-body{width:100%}
+.goal strong{font-family:var(--display)}
+.note-card{
+  background:var(--white); border:1px solid var(--rule); border-radius:10px;
+  padding:24px 26px;
+}
+.note-card a{color:var(--cobalt); text-decoration-thickness:2px; text-underline-offset:4px}
+
+/* ---------- Screenshots (NCR) ---------- */
+.shots{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.shots figure{margin:0; background:#fff; border:1px solid var(--rule); border-radius:10px; padding:10px}
+.shots figure:first-child{grid-column:1 / -1}
+.shots figcaption{font-family:var(--display); font-size:.95rem; color:var(--graphite); padding:10px 4px 2px}
+
+/* ---------- Expandable steps ---------- */
+details{margin:10px 0 0; border-top:1px solid var(--rule)}
+details > summary{
+  cursor:pointer; list-style:none; font-weight:600;
+  display:flex; align-items:center; gap:10px; padding:12px 0;
+}
+details > summary::-webkit-details-marker{display:none}
+details > summary::marker{content:""}
+details > summary::before{
+  content:"+"; display:inline-grid; place-items:center;
+  width:22px; height:22px; flex:none; border-radius:50%;
+  border:2px solid var(--ink); font-size:.95rem; line-height:1;
+}
+details[open] > summary::before{content:"–"; background:var(--ink); color:var(--paper)}
+details > summary::after{content:none !important}
+details > :not(summary){margin-left:32px}
+details ol, details ul{padding-left:1.2em; margin:4px 0 14px}
+details li{margin:4px 0}
+details.info{border:0; padding:0}
+details.info > details{margin-left:32px}
+details.step-brief{background:none; border-radius:0; padding:0}
+.note-card, .note-card *{text-align:left}
+
+/* ---------- Executive summary ---------- */
+.project-card.executive{padding:28px}
+.exec-meta{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px}
+.badge{font-size:.92rem; padding:5px 12px; border-radius:99px; border:1px solid var(--ink)}
+.kpi-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--ink)}
+.kpi{padding:16px 16px 4px 0}
+.kpi + .kpi{padding-left:16px; border-left:1px solid var(--rule)}
+.kpi-label{font-size:.88rem; color:var(--graphite)}
+.kpi-value{font-weight:800; font-size:1.35rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap}
+.divider{border:0; border-top:1px solid var(--rule); margin:24px 0 4px}
+.exec-col{margin:0 0 8px}
+.ranked{list-style:none; margin:0; padding:0; counter-reset:r}
+.ranked li{
+  counter-increment:r; display:flex; gap:12px; align-items:baseline;
+  padding:9px 0; border-bottom:1px solid var(--rule);
+}
+.ranked li::before{content:counter(r); font-family:var(--display); font-weight:700; color:var(--graphite); width:1.2em}
+.ranked li span{flex:1}
+.ranked li strong{font-family:var(--display); font-variant-numeric:tabular-nums}
+.table-wrap{overflow-x:auto}
+.data-table{width:100%; border-collapse:collapse; font-size:.98rem}
+.data-table th{text-align:left; font-weight:600; color:var(--graphite); border-bottom:1px solid var(--ink); padding:8px 10px 8px 0}
+.data-table td{padding:8px 10px 8px 0; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums}
+.data-table th:not(:first-child), .data-table td:not(:first-child){text-align:right; white-space:nowrap}
+
+/* ---------- Video (kept for any page that still uses one) ---------- */
+.video-wrap{aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#000}
+.video-wrap iframe{width:100%; height:100%; border:0}
+
+/* ---------- Footer ---------- */
+.footer{
+  margin-top:88px; padding:32px 24px 40px; background:var(--ink); color:#AEB8C8;
+  font-family:var(--display); text-align:center;
+}
+.footer p{margin:0}
+.footer a{color:var(--paper)}
+
+@media (max-width:760px){
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .kpi, .kpi + .kpi{padding:14px 12px 6px 0; border-left:0; border-bottom:1px solid var(--rule)}
+  .kpi-value{font-size:1.1rem; white-space:normal; overflow-wrap:anywhere}
+  .project-card.executive{padding:20px 16px}
+  .shots{grid-template-columns:1fr}
+  .project-card, .note-card{padding:20px}
+  details > :not(summary), details.info > details{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

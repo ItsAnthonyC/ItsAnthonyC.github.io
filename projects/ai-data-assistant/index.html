@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Data Glossary Assistant — Anthony Calvano</title>
+  <meta name="description" content="Case study: an AI assistant that answers data questions across 12 systems and about 15,000 glossary terms, built on the ChatGPT SDK and rolled out company-wide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/project.css" />
+  <link rel="icon" href="/assets/site/pfp.jpg" />
+  <style>
+    .prose{max-width:40em}
+    .prose p{margin:0 0 16px}
+    .lede{font-size:1.2rem}
+
+    /* Key numbers */
+    .stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--ink); margin-top:8px}
+    .stat{padding:18px 18px 4px 0}
+    .stat + .stat{padding-left:18px; border-left:1px solid var(--rule)}
+    .stat b{display:block; font-family:var(--display); font-weight:800; font-size:clamp(2rem,4.4vw,3rem); line-height:1; letter-spacing:-.04em}
+    .stat span{display:block; margin-top:8px; font-size:.98rem}
+
+    /* Who uses it */
+    .people{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+    .people h3{font-size:1.15rem; margin:0 0 6px}
+    .people p{margin:0}
+
+    /* How it works diagram */
+    .flow{display:grid; grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr); align-items:start}
+    .arrow{align-self:center; margin-top:28px}
+    .col{display:grid; gap:10px}
+    .node{background:var(--white); border:1px solid var(--rule); border-radius:10px; padding:14px 16px}
+    .node h4{margin:0 0 4px; font-size:1.02rem}
+    .node p{margin:0; font-size:.95rem; color:var(--graphite); line-height:1.45}
+    .node.core{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+    .node.core p{color:#C9D2DE}
+    .node.ai{border:2px solid var(--cobalt)}
+    .arrow{height:2px; background:var(--ink); position:relative; margin:0 6px}
+    .arrow::after{content:""; position:absolute; right:-1px; top:-5px; border:6px solid transparent; border-left:8px solid var(--ink)}
+    .flow-label{font-family:var(--display); font-size:.9rem; color:var(--graphite); margin:0 0 10px}
+
+    /* Example chat */
+    .chat{background:var(--white); border:1px solid var(--rule); border-radius:10px; padding:22px; display:grid; gap:14px; max-width:780px}
+    .msg{border-radius:10px; padding:12px 16px; max-width:88%}
+    .msg.q{justify-self:end; background:var(--ink); color:var(--paper); font-family:var(--display)}
+    .msg.a{background:var(--paper-2)}
+    .msg.a dl{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:10px 0 0}
+    .msg.a dt{font-family:var(--display); font-weight:700; font-size:.92rem}
+    .msg.a dd{margin:0}
+    .note{font-family:var(--display); font-size:.9rem; color:var(--graphite); margin:10px 0 0}
+
+    .lessons{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+    .lessons h3{font-size:1.15rem; margin:0 0 6px}
+    .lessons p{margin:0}
+
+    @media (max-width:760px){
+      .stats{grid-template-columns:1fr 1fr}
+      .stat, .stat + .stat{padding:16px 12px 8px 0; border-left:0; border-bottom:1px solid var(--rule)}
+      .people, .lessons{grid-template-columns:1fr}
+      .flow{grid-template-columns:1fr}
+      .arrow{width:2px; height:28px; margin:6px auto}
+      .flow > div + .arrow + div{margin-top:0}
+      .arrow::after{right:-5px; top:auto; bottom:-1px; border:6px solid transparent; border-top:8px solid var(--ink)}
+      .msg{max-width:100%}
+      .msg.a dl{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <main class="bg bg-page">
+    <section class="card" aria-labelledby="page-title">
+      <header class="top">
+        <p class="eyebrow"><a href="/">Anthony Calvano</a> / Projects</p>
+        <h1 id="page-title" class="name">AI Data Glossary Assistant</h1>
+        <p class="tagline">An AI assistant that tells anyone in the company what a data term means, where it lives in our systems, and whether a dashboard for it already exists.</p>
+        <nav class="cta" aria-label="Page actions">
+          <a class="btn grad" href="/">← Home</a>
+          <a class="btn grad" href="#how">How it works</a>
+        </nav>
+      </header>
+    </section>
+  </main>
+
+  <!-- The problem -->
+  <section class="section" aria-labelledby="problem">
+    <h2 id="problem">The problem</h2>
+    <div class="prose">
+      <p class="lede">Picture a meeting at a student transportation company. Someone says: “We need to dial in what we charge per route. Can we see how many routes we covered last week, and our on-time rate?”</p>
+      <p>Simple question, slow answer. What counts as “on time”? Is that the term operators see in the app, or the field engineers built in the database? Is it already in a dashboard, or does someone need to build one? Those answers were spread across separate documents for about a dozen systems, and finding them meant asking around for days.</p>
+      <p>I built an assistant that answers all three parts in one chat.</p>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="section" aria-labelledby="results">
+    <h2 id="results">Results</h2>
+    <div class="stats">
+      <div class="stat"><b>~35 sec</b><span>typical time to a full answer, down from days of asking around</span></div>
+      <div class="stat"><b>15,000</b><span>glossary terms the assistant can search</span></div>
+      <div class="stat"><b>12</b><span>business systems connected in one glossary</span></div>
+      <div class="stat"><b>3</b><span>layers linked for every term: front end, back end, reporting</span></div>
+    </div>
+  </section>
+
+  <!-- Who uses it -->
+  <section class="section" aria-labelledby="who">
+    <h2 id="who">Who uses it</h2>
+    <div class="people">
+      <div class="project-card"><h3>Operations managers</h3><p>Look up the terms operators see on screen and check whether a report already exists before asking for a new one.</p></div>
+      <div class="project-card"><h3>Engineers</h3><p>Find the back-end tables and fields behind a business term, so they build on the right data the first time.</p></div>
+      <div class="project-card"><h3>IT</h3><p>Trace how systems connect and which ones a change will touch.</p></div>
+      <div class="project-card"><h3>Executives</h3><p>Go straight from a question to the published dashboard that answers it.</p></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <div class="prose"><p>I combined three separate glossaries into one structured source, wrote search instructions that tell the AI where to look first, and connected it to an assistant built on the ChatGPT SDK. It started as a standalone tool and was later moved into plugins so everyone in the company could use it.</p></div>
+    <div class="flow" role="img" aria-label="Diagram: front-end terms, back-end fields and reporting dashboards feed one data glossary with search rules, which feeds an AI assistant that returns the definition, where the data lives, and any existing dashboard.">
+      <div>
+        <p class="flow-label">Three sources</p>
+        <div class="col">
+          <div class="node"><h4>Front end</h4><p>Terms operators see in the apps and website</p></div>
+          <div class="node"><h4>Back end</h4><p>Tables and fields engineers build on</p></div>
+          <div class="node"><h4>Reporting</h4><p>Published dashboards and metrics</p></div>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div>
+        <p class="flow-label">One glossary</p>
+        <div class="col">
+          <div class="node core"><h4>Unified data glossary</h4><p>12 systems and about 15,000 terms, restructured so the AI can read it efficiently</p></div>
+          <div class="node core"><h4>Search instructions</h4><p>Which systems to check first, how to rank matches, and how to handle related terms</p></div>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div>
+        <p class="flow-label">One answer</p>
+        <div class="col">
+          <div class="node ai"><h4>AI assistant</h4><p>Built on the ChatGPT SDK, now a company-wide plugin</p></div>
+          <div class="node"><h4>Returns</h4><p>The definition, where it lives in each system, and any dashboard that already exists</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Example -->
+  <section class="section" aria-labelledby="example">
+    <h2 id="example">What a conversation looks like</h2>
+    <div class="chat">
+      <div class="msg q">What does “on-time performance” mean, and do we already track it?</div>
+      <div class="msg a">
+        On-time performance is the share of scheduled stops where the bus arrived within the allowed window.
+        <dl>
+          <dt>Front end</dt><dd>Shown to operators as “On-Time %” on the daily route screen</dd>
+          <dt>Back end</dt><dd>Calculated from scheduled vs. actual arrival times in the routing system</dd>
+          <dt>Reporting</dt><dd>Already published in the weekly Route Performance dashboard</dd>
+        </dl>
+      </div>
+      <div class="msg q">Can we see that next to routes covered per week?</div>
+      <div class="msg a">Yes. Both metrics come from the routing system. Here’s which fields to combine, or I can outline a dashboard view that shows them side by side.</div>
+    </div>
+    <p class="note">Example with made-up names and values. The real system and its data stay internal.</p>
+  </section>
+
+  <!-- What was hard -->
+  <section class="section" aria-labelledby="hard">
+    <h2 id="hard">What was hard</h2>
+    <div class="lessons">
+      <div class="project-card"><h3>Getting the AI to read the data well</h3><p>Three documents covering 12 systems produce very long, very wide tables. The AI was slow and missed matches until I restructured the data so it could search it efficiently. That took more time than anything else in the project.</p></div>
+      <div class="project-card"><h3>Connecting three views of the same thing</h3><p>The same idea has a different name for operators, for engineers and in reports. Linking those names to each other is what makes one answer possible.</p></div>
+      <div class="project-card"><h3>Teaching it where to look</h3><p>I wrote documentation on how the assistant should search: which systems to prioritize, which terms exist, and which systems fit which kinds of questions.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Anthony Calvano · <a href="mailto:Anthony.Calvano.Data@gmail.com">Anthony.Calvano.Data@gmail.com</a></p>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

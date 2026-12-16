@@ -4,7 +4,7 @@
 
 **Philadelphia / New Jersey** 
 
-**Contact: [AnthonyCalvanoWork@gmail.com](mailto:AnthonyCalvanoWork@gmail.com)**
+**Contact: [Anthony.Calvano.Data@gmail.com](mailto:Anthony.Calvano.Data@gmail.com)**
 
 ---
 

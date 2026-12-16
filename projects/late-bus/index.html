@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://late-bus-analyst.anthonycalvanowork.workers.dev; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Bus That Was Late on Schedule — Anthony Calvano</title>
+  <meta name="description" content="2.5 million SEPTA bus trips show that much of Philadelphia's bus delay is predictable, and how one route went from the latest in the city to average.">
+  <link rel="canonical" href="https://itsanthonyc.github.io/projects/late-bus/">
+  <meta property="og:title" content="The Bus That Was Late on Schedule">
+  <meta property="og:description" content="What 2.5 million SEPTA bus trips say about why Philadelphia's buses run late.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://itsanthonyc.github.io/projects/late-bus/">
+  <meta property="og:image" content="https://itsanthonyc.github.io/projects/late-bus/map.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/project.css" />
+  <link rel="stylesheet" href="late-bus.css" />
+  <link rel="icon" href="/assets/site/pfp.jpg" />
+</head>
+<body>
+  <main>
+    <div class="bg-page"><header class="card">
+      <p class="eyebrow"><a href="/">Anthony Calvano</a> / Projects</p>
+      <h1 class="name">The bus that was late on schedule</h1>
+      <p class="tagline">Much of Philadelphia’s bus delay happens on the same routes at the same hours, month after month. I used 2.5 million SEPTA trips to find out why, and found one route that shows what fixing it looks like.</p>
+      <nav class="cta" aria-label="Page actions">
+        <a class="btn" href="#find">Find your bus</a>
+        <a class="btn" href="#ask">Ask the data</a>
+      </nav>
+    </header></div>
+
+    <section class="section" aria-labelledby="day">
+      <h2 id="day">Watch a weekday go wrong</h2>
+      <p class="prose">A bus that starts its trip at 5 a.m. runs 1.7 minutes late on average. One that starts at 4 p.m. runs 5.1 minutes late. Each line is a SEPTA bus route, and brighter means later.</p>
+      <div class="map" id="map-box">
+        <canvas id="map" role="img" aria-label="Map of SEPTA bus routes colored by average delay at the selected hour"></canvas>
+        <div class="clock"><b id="clock">5 a.m.</b><span id="clock-sub"></span></div>
+        <div class="legend"><span>On time</span><i></i><span>10+ min late</span></div>
+        <div class="tip" id="map-tip" hidden></div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="play" type="button">Play the day</button>
+        <label for="hour">Trip start hour</label>
+        <input id="hour" type="range" min="4" max="25" step="1" value="5">
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pattern">
+      <h2 id="pattern">Late buses are repeat offenders</h2>
+      <div class="two">
+        <p>I sorted trips into slots: one route, one direction, one type of day, one starting hour. Then I flagged every slot that typically ran at least 3 minutes late in November, April and May, and checked the same slots in September and October.</p>
+        <div class="versus">
+          <div><b>65%</b><span>of the late slots were late again</span></div>
+          <div><b>19%</b><span>of all the other slots were late</span></div>
+        </div>
+      </div>
+      <p class="prose">Random bad luck wouldn’t repeat like that. A delay you can predict is one you can plan around, or fix.</p>
+    </section>
+
+    <section class="section" id="find" aria-labelledby="find-h">
+      <h2 id="find-h">Find your bus</h2>
+      <div class="fields">
+        <label>Route<select id="f-route"></select></label>
+        <label>Toward<select id="f-dir"></select></label>
+        <label>Day<select id="f-day"><option value="wee">Weekday</option><option value="sat">Saturday</option><option value="sun">Sunday</option></select></label>
+      </div>
+      <div class="panel">
+        <p class="answer" id="f-answer" aria-live="polite"></p>
+        <div class="chart" id="f-chart"></div>
+        <details><summary>Show the numbers</summary><div class="table-wrap" id="f-table"></div></details>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="case">
+      <h2 id="case">The Route 65 case</h2>
+      <div class="prose">
+        <p>From November through March, Route 65 was SEPTA’s latest bus route. It averaged 12 minutes late on weekdays between Germantown and 69th Street. By July it was averaging 1.3.</p>
+        <p>SEPTA didn’t add trips: there were 167 each weekday before and 166 after. So I compared the timetables themselves, trip by trip.</p>
+      </div>
+      <div class="panel">
+        <h3>Average weekday delay, in minutes</h3>
+        <div class="keys"><span><i class="k65"></i>Route 65</span><span><i class="kall"></i>All other bus routes</span></div>
+        <div class="chart" id="c65"></div>
+      </div>
+      <div class="panel">
+        <h3>Minutes the timetable allowed for a Route 65 trip, by start hour</h3>
+        <div class="keys"><span><i class="k65"></i>From June 14</span><span><i class="kall"></i>Before</span></div>
+        <div class="chart" id="crun"></div>
+      </div>
+      <div class="prose">
+        <p><strong>The old timetable didn’t leave enough time for the trip.</strong> On June 14, SEPTA raised the average Route 65 trip from 41 minutes to 49. Delay fell that same month.</p>
+        <p>That lines up with the second drop, not the first. Delay also fell by about a third in April, when Route 65’s timetable was identical to the one before it. I haven’t found the cause of that one.</p>
+        <p>Does it work elsewhere? Eight other routes got at least one extra minute per trip by the fall. Their average delay fell 0.6 minutes, while 83 routes with little or no change rose 0.1. That points the same way, but eight routes is a small group.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="fix">
+      <h2 id="fix">Try to fix a route</h2>
+      <p class="prose">Extra time isn’t free. Add too little to a trip and buses stay late. Add too much and they run early, which strands people who arrive on time. Every added minute also has to be paid for. Start by giving Route 65 the 8 minutes it got.</p>
+      <div class="panel">
+        <div class="fields">
+          <label>Route<select id="x-route"></select></label>
+          <label class="grow">Minutes added to each trip: <output id="x-out" for="x-min">0</output><input id="x-min" type="range" min="0" max="15" step="1" value="0"></label>
+        </div>
+        <div class="split" id="x-bar" role="img"></div>
+        <div class="split-key" id="x-key"></div>
+        <p class="answer" id="x-answer" aria-live="polite"></p>
+        <div id="x-real" hidden>
+          <h3>What happened when SEPTA added 8</h3>
+          <div class="split" id="x-bar2" role="img"></div>
+          <div class="split-key" id="x-key2"></div>
+          <p id="x-real-text"></p>
+        </div>
+        <p class="note">An estimate, not a forecast. It assumes added time is spread evenly along the trip, so an average stop gains half of it. “Early” means more than 1 minute, “late” means more than 5. All shares are worked out from summary figures, not counted stop by stop. Other routes that got extra time saw smaller gains than this assumes.</p>
+      </div>
+    </section>
+
+    <section class="section" id="ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask the data yourself</h2>
+      <p class="prose" id="ask-intro">Pick a question. The query runs on a database inside your browser, and you can read the SQL behind every answer.</p>
+      <div class="panel">
+        <div class="chips" id="chips"></div>
+        <form id="ask-form" autocomplete="off" hidden>
+          <label for="q" class="visually-hidden">Ask a question about SEPTA bus delays</label>
+          <input id="q" maxlength="300" placeholder="Which routes are latest on Saturdays?" required>
+          <button class="btn" type="submit">Ask</button>
+        </form>
+        <div id="ask-out" aria-live="polite"></div>
+      </div>
+      <p class="note" id="ai-note" hidden>An AI model (GPT-4o mini) writes the SQL and a short answer. It can be wrong, so check the query. <a href="ai/tests.json">See the questions I test it on.</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="method">
+      <h2 id="method">What to know before you quote this</h2>
+      <ul class="limits">
+        <li><strong>The delays are SEPTA’s own figures,</strong> saved from its live vehicle feed. I didn’t time any buses myself.</li>
+        <li><strong>Some days are missing.</strong> March 2026 has only eight. The data runs from November 9, 2025 to October 14, 2026.</li>
+        <li><strong>Seasons don’t match.</strong> The data has no September or October before the August 2026 network redesign, so I compared spring with fall.</li>
+        <li><strong>Timing isn’t proof.</strong> Route 65 improved when its timetable changed. Other things may have changed too.</li>
+        <li><strong>Averages are combined from summary tables,</strong> weighted by stop visits. “Typical” is a weighted average of medians. School routes (400s) are left out.</li>
+      </ul>
+      <p class="prose">Delay data: <a href="https://github.com/transit-forward-philly/data">Transit Forward Philly</a> and SEPTA, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; I combined and reshaped it. Timetables: <a href="https://github.com/septadev/GTFS">SEPTA GTFS releases</a>. This project isn’t affiliated with either.</p>
+      <p class="cta"><a class="btn" href="analysis/build_data.py">See the analysis code</a> <a class="btn" href="data/septa.sqlite" download>Download the database</a></p>
+    </section>
+  </main>
+  <footer class="footer"><p>© <span id="year"></span> Anthony Calvano · <a href="mailto:Anthony.Calvano.Data@gmail.com">Anthony.Calvano.Data@gmail.com</a></p></footer>
+  <script src="/assets/js/year.js"></script>
+  <script src="late-bus.js"></script>
+  <script src="ask.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+[
+ {
+  "question": "How late was Route 65 on average on weekdays in February 2026?",
+  "reference_sql": "SELECT avg_delay FROM route_month WHERE route='65' AND month='2026-02' AND day_type='weekday'"
+ },
+ {
+  "question": "How late was Route 65 on average on weekdays in July 2026?",
+  "reference_sql": "SELECT avg_delay FROM route_month WHERE route='65' AND month='2026-07' AND day_type='weekday'"
+ },
+ {
+  "question": "How many weekday trips did Route 65 have scheduled from June 14, 2026?",
+  "reference_sql": "SELECT weekday_trips FROM timetable WHERE route='65' AND effective_date='2026-06-14'"
+ },
+ {
+  "question": "How many minutes per trip did Route 65's timetable allow before June 14, 2026, as of May 24?",
+  "reference_sql": "SELECT minutes_per_trip FROM timetable WHERE route='65' AND effective_date='2026-05-24'"
+ },
+ {
+  "question": "Which route is the latest on weekdays in September and October 2026?",
+  "reference_sql": "SELECT route FROM route_month WHERE day_type='weekday' AND month IN ('2026-09','2026-10') GROUP BY route HAVING SUM(trips)>=500 ORDER BY SUM(avg_delay*trips)/SUM(trips) DESC LIMIT 1"
+ },
+ {
+  "question": "Which route was the latest on weekdays in January 2026?",
+  "reference_sql": "SELECT route FROM route_month WHERE day_type='weekday' AND month='2026-01' AND trips>=500 ORDER BY avg_delay DESC LIMIT 1"
+ },
+ {
+  "question": "Which route is latest on Saturdays across the whole dataset?",
+  "reference_sql": "SELECT route FROM route_month WHERE day_type='saturday' GROUP BY route HAVING SUM(trips)>=500 ORDER BY SUM(avg_delay*trips)/SUM(trips) DESC LIMIT 1"
+ },
+ {
+  "question": "What is the full name of Route 47?",
+  "reference_sql": "SELECT name FROM routes WHERE route='47'"
+ },
+ {
+  "question": "How many bus trips are there in October 2026 in total, all days?",
+  "reference_sql": "SELECT SUM(trips) FROM route_month WHERE month='2026-10'"
+ },
+ {
+  "question": "How many Route 23 weekday trips were recorded in May 2026?",
+  "reference_sql": "SELECT trips FROM route_month WHERE route='23' AND month='2026-05' AND day_type='weekday'"
+ },
+ {
+  "question": "What was the average weekday delay across all routes in December 2025?",
+  "reference_sql": "SELECT ROUND(SUM(avg_delay*trips)/SUM(trips),1) FROM route_month WHERE month='2025-12' AND day_type='weekday'"
+ },
+ {
+  "question": "What was the average weekday delay across all routes in July 2026?",
+  "reference_sql": "SELECT ROUND(SUM(avg_delay*trips)/SUM(trips),1) FROM route_month WHERE month='2026-07' AND day_type='weekday'"
+ },
+ {
+  "question": "Which month had the highest average weekday delay across all routes?",
+  "reference_sql": "SELECT month FROM route_month WHERE day_type='weekday' GROUP BY month ORDER BY SUM(avg_delay*trips)/SUM(trips) DESC LIMIT 1"
+ },
+ {
+  "question": "What is the 90th percentile delay for Route 52 on weekdays in October 2026?",
+  "reference_sql": "SELECT late_end FROM route_month WHERE route='52' AND month='2026-10' AND day_type='weekday'"
+ },
+ {
+  "question": "At what start hour is Route 47 latest on weekdays after the redesign, averaging both directions?",
+  "reference_sql": "SELECT hour FROM route_hour WHERE route='47' AND period='after' AND day_type='weekday' GROUP BY hour ORDER BY SUM(avg_delay*trips)/SUM(trips) DESC LIMIT 1"
+ },
+ {
+  "question": "Which route has the most weekday trips scheduled from August 23, 2026?",
+  "reference_sql": "SELECT route FROM timetable WHERE effective_date='2026-08-23' ORDER BY weekday_trips DESC LIMIT 1"
+ },
+ {
+  "question": "Which route has the longest scheduled minutes per trip from August 23, 2026?",
+  "reference_sql": "SELECT route FROM timetable WHERE effective_date='2026-08-23' ORDER BY minutes_per_trip DESC LIMIT 1"
+ },
+ {
+  "question": "How late does Route 46 run on weekdays on average over September and October 2026?",
+  "reference_sql": "SELECT ROUND(SUM(avg_delay*trips)/SUM(trips),1) FROM route_month WHERE route='46' AND month IN ('2026-09','2026-10') AND day_type='weekday'"
+ },
+ {
+  "question": "How many ridership boardings did Route 23 have?",
+  "should_decline": true
+ },
+ {
+  "question": "Why is Route 30 late?",
+  "should_decline": true
+ }
+]

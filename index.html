@@ -2,27 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Anthony Calvano — Data Analytics Portfolio</title>
-  <meta name="description" content="Data analytics portfolio for Anthony Calvano — SQL, Tableau, Power BI, Python, Excel/VBA, SAP and AI tools.">
+  <meta name="description" content="Anthony Calvano is a data analyst in Philadelphia who builds AI tools: dashboards, automations and assistants that teams use.">
   <link rel="canonical" href="https://itsanthonyc.github.io/">
   <link rel="icon" href="assets/site/pfp.jpg">
 
   <meta property="og:site_name" content="Anthony Calvano">
   <meta property="og:title" content="Anthony Calvano — Data Analytics Portfolio">
-  <meta property="og:description" content="Interactive Tableau dashboards, Python/SQL pipelines, and Excel/VBA automations with clear business impact.">
+  <meta property="og:description" content="I’m a data analyst in Philadelphia who builds AI tools. See how 2.5 million SEPTA bus trips explain why buses run late.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://itsanthonyc.github.io/">
-  <meta property="og:image" content="https://itsanthonyc.github.io/assets/site/social-preview.jpg">
+  <meta property="og:image" content="https://itsanthonyc.github.io/assets/site/home-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Anthony Calvano portfolio">
+  <meta property="og:image:alt" content="Anthony Calvano, with a glowing map of Philadelphia bus delays">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Anthony Calvano — Data Analytics Portfolio">
-  <meta name="twitter:description" content="Interactive Tableau dashboards, Python/SQL pipelines, and Excel/VBA automations with clear business impact.">
-  <meta name="twitter:image" content="https://itsanthonyc.github.io/assets/site/social-preview.jpg">
+  <meta name="twitter:description" content="I’m a data analyst in Philadelphia who builds AI tools. See how 2.5 million SEPTA bus trips explain why buses run late.">
+  <meta name="twitter:image" content="https://itsanthonyc.github.io/assets/site/home-preview.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,39 +30,24 @@
   <link rel="stylesheet" href="assets/home.css" />
 </head>
 <body>
-
-  <header class="wrap topbar">
-    <a class="mark" href="#top">AC</a>
-    <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#toolkit" class="hide-sm">Toolkit</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="wrap hero" aria-labelledby="name">
-      <div>
-        <h1 id="name">Anthony <span>Calvano</span></h1>
-        <p class="intro">
-          I’m a data analyst in Philadelphia. I turn messy operational data into dashboards and
-          automations that teams actually use, and I’m now putting AI tools to work on the same problems.
-        </p>
-        <div class="actions">
-          <a class="btn primary" href="#work">See my work</a>
-          <a class="btn plain" href="assets/site/resume.pdf" target="_blank" rel="noopener">Open resume (PDF)</a>
-        </div>
-      </div>
-      <figure class="portrait">
-        <img src="assets/site/pfp.jpg" alt="Anthony Calvano smiling in sunglasses" width="300" height="400">
-        <figcaption>Philadelphia / New Jersey</figcaption>
-      </figure>
-    </section>
-
-    <!-- Career, plotted -->
-    <section class="wrap career" aria-labelledby="career-title">
-      <h2 id="career-title">Career so far</h2>
-      <svg viewBox="0 0 1000 300" role="img" aria-labelledby="career-title career-desc">
+<div class="hero"><header class="wrap top"><b>Anthony Calvano</b><nav><a href="#work">Work</a><a class="hide" href="#toolkit">Toolkit</a><a href="#contact">Contact</a></nav></header>
+<div id="map"><canvas role="img" aria-label="Animated map of Philadelphia bus routes, brighter where buses run later"></canvas></div><div class="in wrap"><h1>Anthony<br>Calvano</h1><p class="intro">I’m a data analyst in Philadelphia who builds AI tools. I turn messy operational data into dashboards, automations and assistants that teams actually use.</p><div class="btns"><a class="btn" href="#work">See my work</a><a class="btn" href="assets/site/resume.pdf" target="_blank" rel="noopener">Open resume (PDF)</a></div></div><div class="cap wrap"><span>At <b id="clock">4 p.m.</b> the average SEPTA bus runs <b><span id="late">5.1</span> minutes late</b>.</span><div><button id="pause" type="button">Pause the map</button><a class="link" href="projects/late-bus/">See why</a></div></div></div>
+<main>
+<section class="s wrap" id="work"><h2>Work</h2>
+<div class="feat"><div class="vis"><svg class="r65" viewBox="0 0 520 250" role="img" aria-label="Route 65 fell from about 12 minutes late last winter to about 3 this October, close to other routes"><line class="g" x1="34" x2="480" y1="220.0" y2="220.0"/><text x="26" y="224.0" text-anchor="end">0</text><line class="g" x1="34" x2="480" y1="164.0" y2="164.0"/><text x="26" y="168.0" text-anchor="end">4</text><line class="g" x1="34" x2="480" y1="108.0" y2="108.0"/><text x="26" y="112.0" text-anchor="end">8</text><line class="g" x1="34" x2="480" y1="52.0" y2="52.0"/><text x="26" y="56.0" text-anchor="end">12</text><text x="34.0" y="244" text-anchor="middle">Nov</text><text x="155.6" y="244" text-anchor="middle">Feb</text><text x="277.3" y="244" text-anchor="middle">May</text><text x="398.9" y="244" text-anchor="middle">Aug</text><text x="480.0" y="244" text-anchor="middle">Oct</text><path class="o" d="M34.0,173.1L74.5,171.1L115.1,162.2L155.6,159.0L196.2,176.2L236.7,167.2L277.3,168.2L317.8,177.2L358.4,181.8L398.9,181.4L439.5,166.7L480.0,167.2"/><path class="a" d="M34.0,53.3L74.5,55.8L115.1,38.6L155.6,42.1L196.2,44.6L236.7,101.0L277.3,116.1L317.8,172.1L358.4,201.2L398.9,201.0L439.5,184.3L480.0,177.2"/><circle class="ad" cx="480.0" cy="177.2" r="5"/><text class="b" x="74.5" y="32.4">Route 65, minutes late</text><text x="74.5" y="148.6">All other routes</text></svg></div><div><h3><a href="projects/late-bus/">The bus that was late on schedule</a></h3><p>Much of Philadelphia’s bus delay hits the same routes at the same hours. I traced how Route 65 went from SEPTA’s latest route to about average.</p><p class="kit">SQL, Python, data storytelling</p><div class="btns"><a class="btn main" href="projects/late-bus/#find">Find your bus</a><a class="link" href="projects/late-bus/">Read the story</a></div></div></div>
+<div class="feat two"><div class="vis"><div class="chat"><p class="q">What does “on-time performance” mean, and do we track it?</p><div class="a"><p>Share of scheduled stops where the bus arrived within the allowed window.</p><dl><dt>Front end</dt><dd>On-Time % on the route screen</dd><dt>Back end</dt><dd>Routing system, arrival times</dd><dt>Reporting</dt><dd>Weekly Route Performance dashboard</dd></dl></div></div></div>
+<div><h3><a href="projects/ai-data-assistant/">AI Data Glossary Assistant</a></h3><p>Ask what a data term means and it answers in about 35 seconds: the definition, where it lives across 12 systems, and whether a dashboard already exists. It’s in use company-wide.</p><p class="kit">ChatGPT SDK, data governance, prompt design</p><div class="btns"><a class="btn main" href="projects/ai-data-assistant/#try">Test it out</a><a class="link" href="projects/ai-data-assistant/">Read the case study</a></div></div></div>
+<ul class="more"><li><h3><a href="projects/ncr-uber-analytics/">NCR Uber Analytics</a></h3><p>148,543 ride bookings analyzed: 62% completed, 25% cancelled.</p><a class="link" href="projects/ncr-uber-analytics/">See the project</a></li>
+<li><h3><a href="projects/business-insights/">Business Data &amp; Insights</a></h3><p>Revenue spikes in November and December, then drops in January.</p><a class="link" href="projects/business-insights/">Read the report</a></li>
+<li><h3><a href="projects/training-showcase/">Training Guide</a></h3><p>One dataset analyzed in Excel, SQL, Tableau and Power BI, then presented.</p><a class="link" href="projects/training-showcase/">Open the guide</a></li>
+</ul>
+</section>
+<section class="s wrap"><h2>Results</h2><ul class="wins"><li><b>50+ people</b> use the AI data glossary assistant I built.</li>
+<li><b>75 dashboards</b> managed across 6 functional teams.</li>
+<li><b>1,500+ hours</b> of manual work removed each year with automated workflows.<small>PSEG Customer Care</small></li>
+</ul>
+</section>
+<section class="s wrap"><h2>Career so far</h2><div class="about"><img src="assets/site/anthony.jpg" alt="Anthony Calvano smiling in sunglasses" width="200" height="267"><div class="career"><svg viewBox="0 0 1000 300" role="img" aria-labelledby="career-title career-desc">
         <desc id="career-desc">A rising line from 2014 to today: warehouse, sales consultant and sales supervisor at Best Buy, then Magnolia AV, PSEG, and American Student Transportation Group.</desc>
         <g class="grid">
           <line x1="40" y1="260" x2="970" y2="260"/>
@@ -104,137 +89,18 @@
           <text class="role" x="905" y="14" text-anchor="end">Business development analyst, AI tools</text>
           <text class="org" x="905" y="34" text-anchor="end">American Student Transportation Group, now</text>
         </g>
-      </svg>
-
-      <ol class="career-list">
+      </svg><ol class="career-list">
         <li><b>Warehouse associate</b><span>Best Buy, 2014–2015</span></li>
         <li><b>Sales consultant</b><span>Best Buy, 2015–2017</span></li>
         <li><b>Home theater sales supervisor</b><span>Best Buy, 2017–2018</span></li>
         <li><b>AV system designer</b><span>Magnolia AV, 2018–2021</span></li>
         <li><b>Data analyst &amp; Tableau developer</b><span>PSEG, 2022–2025</span></li>
         <li><b>Business development analyst, AI tools</b><span>American Student Transportation Group, 2025⁠–⁠now</span></li>
-      </ol>
-    </section>
-
-    <!-- Outcomes -->
-    <section class="wrap section" aria-labelledby="results-title">
-      <div class="section-head">
-        <h2 id="results-title">Results</h2>
-        <p>A few numbers from the jobs above. Each one came from getting the right data in front of the right people.</p>
-      </div>
-      <div class="outcomes">
-        <div class="outcome">
-          <div class="num">50+</div>
-          <p>people using the AI data glossary assistant I built, getting answers in about 35 seconds</p>
-          <small><a href="projects/ai-data-assistant/">AI Data Glossary Assistant</a></small>
-        </div>
-        <div class="outcome">
-          <div class="num">75</div>
-          <p>dashboards managed across 6 functional teams</p>
-          <small>Tableau and Power BI</small>
-        </div>
-        <div class="outcome">
-          <div class="num">1,500+</div>
-          <p>hours of manual work removed each year with automated data workflows</p>
-          <small>PSEG Customer Care</small>
-        </div>
-      </div>
-    </section>
-
-    <!-- Work -->
-    <section class="wrap section work" id="work" aria-labelledby="work-title">
-      <div class="section-head">
-        <h2 id="work-title">Work</h2>
-        <p>Projects built end to end: AI tools for data teams, dashboards, and the reports that go to leadership.</p>
-      </div>
-
-      <div class="feature">
-        <a class="shot" href="projects/late-bus/" aria-label="Open The bus that was late on schedule"><img src="projects/late-bus/map.png" width="1000" height="640" alt="Map of Philadelphia bus routes at 4 p.m., with the latest routes brightest"></a>
-        <div>
-          <h3><a href="projects/late-bus/">The bus that was late on schedule</a></h3>
-          <p>I used 2.5 million SEPTA bus trips to show that much of Philadelphia’s bus delay is predictable, then traced how Route 65 went from the latest route to about average.</p>
-          <ul class="tools"><li>SQL</li><li>Python</li><li>Data storytelling</li></ul>
-          <div class="card-actions">
-            <a class="btn primary" href="projects/late-bus/#find">Find your bus</a>
-            <a class="more" href="projects/late-bus/">Read the story</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature">
-        <a class="shot ai-shot" href="projects/ai-data-assistant/#try" aria-label="Test the AI Data Glossary Assistant demo">
-          <p class="ai-q">What does “on-time performance” mean, and do we track it?</p>
-          <div class="ai-a">
-            <p>Share of scheduled stops where the bus arrived within the allowed window.</p>
-            <dl><dt>Front end</dt><dd>On-Time % on the route screen</dd><dt>Back end</dt><dd>Routing system, arrival times</dd><dt>Reporting</dt><dd>Weekly Route Performance dashboard</dd></dl>
-          </div>
-          <p class="ai-time">Answered in ~35 seconds</p>
-        </a>
-        <div>
-          <h3><a href="projects/ai-data-assistant/">AI Data Glossary Assistant</a></h3>
-          <p>An assistant that answers what a data term means, where it lives across 12 systems, and whether a dashboard already exists, searching about 15,000 terms. Built on the ChatGPT SDK and rolled out company-wide.</p>
-          <ul class="tools"><li>ChatGPT SDK</li><li>Data governance</li><li>Prompt design</li></ul>
-          <div class="card-actions">
-            <a class="btn primary" href="projects/ai-data-assistant/#try">Test it out</a>
-            <a class="more" href="projects/ai-data-assistant/">Read the case study</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="pair">
-        <a href="projects/ncr-uber-analytics/">
-          <h3>NCR Uber Analytics</h3>
-          <p class="finding">148,543 ride bookings analyzed: 62% completed, 25% cancelled</p>
-          <p>An interactive dashboard of ride bookings in India’s National Capital Region, with views for revenue, payment methods, cancellations, ratings and top routes.</p>
-          <span class="more">See the project</span>
-        </a>
-        <a href="projects/business-insights/">
-          <h3>Business Data &amp; Insights</h3>
-          <p class="finding">Revenue spikes in November and December, then drops in January. The business is highly seasonal.</p>
-          <p>An executive report covering revenue trends, product performance, customer segments, marketing channels and returns, with a recommendation for each.</p>
-          <span class="more">Read the report</span>
-        </a>
-        <a href="projects/training-showcase/">
-          <h3>Training Guide</h3>
-          <p class="finding">One dataset, five tools: Excel, SQL, Tableau, Power BI and a slide deck</p>
-          <p>A step-by-step guide for building and presenting the same analysis in each tool, with the starter workbook, SQL scripts and CSVs to download.</p>
-          <span class="more">Open the guide</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Toolkit -->
-    <section class="wrap section" id="toolkit" aria-labelledby="kit-title">
-      <div class="section-head">
-        <h2 id="kit-title">Toolkit</h2>
-        <p>What I reach for, roughly in order of how often.</p>
-      </div>
-      <div class="kit">
-        <div><h3>Data</h3><ul><li>SQL (Microsoft SQL Server)</li><li>Python</li><li>RStudio</li><li>Excel, Power Query, VBA</li></ul></div>
-        <div><h3>Visualization</h3><ul><li>Tableau</li><li>Power BI</li><li>Excel PivotTables &amp; charts</li></ul></div>
-        <div><h3>Systems</h3><ul><li>SAP ERP</li><li>GitHub</li><li>CAD/CAM</li></ul></div>
-        <div><h3>AI</h3><ul><li>Claude</li><li>ChatGPT SDK</li><li>Copilot</li></ul></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title" class="lead" style="font:inherit;margin:0 0 20px;font-size:1.3rem;max-width:30em">
-        Hiring for analytics or AI work, or just want to talk data? Email me.
-      </h2>
-      <a class="email" href="mailto:Anthony.Calvano.Data@gmail.com">Anthony.Calvano.Data@gmail.com</a>
-      <div class="actions">
-        <a class="btn primary" href="assets/site/resume.pdf" target="_blank" rel="noopener">Open resume (PDF)</a>
-        <a class="btn plain" href="https://www.linkedin.com/in/AnthonyCalvano" target="_blank" rel="noopener">LinkedIn profile</a>
-      </div>
-      <div class="foot">
-        <span>© <span id="year">2026</span> Anthony Calvano</span>
-        <a href="https://github.com/ItsAnthonyC" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </footer>
-
+      </ol></div></div></section>
+<section class="s wrap" id="toolkit"><h2>Toolkit</h2><dl class="tools"><dt>AI</dt><dd>Claude, ChatGPT SDK, Copilot</dd><dt>Data</dt><dd>SQL (Microsoft SQL Server), Python, RStudio, Excel, Power Query, VBA</dd><dt>Visualization</dt><dd>Tableau, Power BI, Excel PivotTables and charts</dd><dt>Systems</dt><dd>SAP ERP, GitHub, CAD/CAM</dd></dl></section>
+</main>
+<footer id="contact"><div class="wrap"><p>Hiring for analytics or AI work, or just want to talk data? Email me.</p><a class="mail" href="mailto:Anthony.Calvano.Data@gmail.com">Anthony.Calvano.Data@gmail.com</a><div class="btns"><a class="btn" href="assets/site/resume.pdf" target="_blank" rel="noopener">Open resume (PDF)</a><a class="btn" href="https://www.linkedin.com/in/AnthonyCalvano" target="_blank" rel="noopener">LinkedIn profile</a></div><div class="end"><span>© <span id="year">2026</span> Anthony Calvano</span><a href="https://github.com/ItsAnthonyC" target="_blank" rel="noopener">GitHub</a></div></div></footer>
   <script src="/assets/js/year.js"></script>
+  <script src="/assets/js/bus-map.js"></script>
 </body>
 </html>

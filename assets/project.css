@@ -1,12 +1,12 @@
 /* Project pages: same look as the home page (home.css). */
 :root{
-  --paper:#F2F4F1;
-  --paper-2:#E7EBE6;
-  --white:#FBFCFA;
+  --paper:#FFFFFF;
+  --paper-2:#EEF1F5;
+  --white:#FFFFFF;
   --ink:#10233F;
   --graphite:#55627A;
-  --rule:#CFD6D2;
-  --cobalt:#2546E8;
+  --rule:#D8DEE6;
+  --link:#C43D18;
   --marker:#FF7A59;
   --display:"Schibsted Grotesk", "Helvetica Neue", system-ui, sans-serif;
   --body:"Source Serif 4", Georgia, "Times New Roman", serif;
@@ -22,7 +22,7 @@ body{
 }
 img{max-width:100%; display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--cobalt); outline-offset:3px; border-radius:4px}
+:focus-visible{outline:3px solid var(--link); outline-offset:3px; border-radius:4px}
 h1,h2,h3,h4,summary,.btn,.badge,.kpi,th{font-family:var(--display)}
 code{font-size:.92em; background:var(--paper-2); padding:1px 5px; border-radius:4px}
 
@@ -35,7 +35,7 @@ code{font-size:.92em; background:var(--paper-2); padding:1px 5px; border-radius:
 .bg-page .card{border-bottom:2px solid var(--ink); padding-bottom:40px}
 .eyebrow{font-family:var(--display); color:var(--graphite); font-size:1rem; margin:0 0 28px}
 .eyebrow a{text-decoration:none; font-weight:700; color:var(--ink)}
-.eyebrow a:hover{color:var(--cobalt)}
+.eyebrow a:hover{color:var(--link)}
 .name{
   font-family:var(--display); font-weight:800;
   font-size:clamp(2.6rem,7vw,5rem); line-height:.95; letter-spacing:-.04em;
@@ -52,7 +52,19 @@ code{font-size:.92em; background:var(--paper-2); padding:1px 5px; border-radius:
 }
 .btn:hover{background:var(--ink); color:var(--paper)}
 .cta .btn:first-child{background:var(--ink); color:var(--paper)}
-.cta .btn:first-child:hover{background:var(--cobalt); border-color:var(--cobalt)}
+.cta .btn:first-child:hover{background:var(--link); border-color:var(--link)}
+
+/* Dark header band, matching the home page */
+.bg-page{color:#fff; border-image:conic-gradient(var(--ink) 0 0) fill 0//0 100vw}
+.bg-page .card{border-bottom:0; padding-bottom:56px}
+.bg-page .eyebrow{color:#B9C4D3}
+.bg-page .eyebrow a{color:#fff}
+.bg-page .eyebrow a:hover{color:var(--marker)}
+.bg-page .btn{border-color:#fff; color:#fff}
+.bg-page .btn:hover{background:#fff; color:var(--ink)}
+.bg-page .cta .btn:first-child{background:var(--marker); border-color:var(--marker); color:var(--ink)}
+.bg-page .cta .btn:first-child:hover{background:#fff; border-color:#fff; color:var(--ink)}
+.bg-page :focus-visible{outline-color:var(--marker)}
 
 /* ---------- Sections ---------- */
 .section{width:var(--wrap); margin:0 auto; padding:56px 0 0}
@@ -77,7 +89,7 @@ code{font-size:.92em; background:var(--paper-2); padding:1px 5px; border-radius:
   background:var(--white); border:1px solid var(--rule); border-radius:10px;
   padding:24px 26px;
 }
-.note-card a{color:var(--cobalt); text-decoration-thickness:2px; text-underline-offset:4px}
+.note-card a{color:var(--link); text-decoration-thickness:2px; text-underline-offset:4px}
 
 /* ---------- Screenshots (NCR) ---------- */
 .shots{display:grid; grid-template-columns:1fr 1fr; gap:16px}
